@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>25Y.fun - Plataforma</title>
+  <style>
+    :root {
+      --bg-dark: #141414;
+      --bg-card: #1f1f1f;
+      --bg-header: #1a1a1a;
+      --accent-orange: #ff6b00;
+      --accent-gold: #ffc107;
+      --accent-red: #d32f2f;
+      --text-main: #ffffff;
+      --text-muted: #9e9e9e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 85px;
+      overflow-x: hidden;
+    }
+
+    /* Topo Fixo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      font-style: italic;
+      background: linear-gradient(180deg, #ffe066 0%, #ff6b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .logo span {
+      font-size: 13px;
+      background: #ff6b00;
+      -webkit-text-fill-color: #fff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-style: normal;
+    }
+
+    .wallet-box {
+      display: flex;
+      align-items: center;
+      background: #262626;
+      border: 1px solid #383838;
+      border-radius: 20px;
+      padding: 4px 6px 4px 10px;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wallet-icon {
+      background: linear-gradient(135deg, #ffd54f, #ff8f00);
+      color: #000;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Barra de Aviso (Marquee) */
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      background: #1c1c1c;
+      padding: 6px 12px;
+      gap: 8px;
+      border-bottom: 1px solid #262626;
+    }
+
+    .notice-badge {
+      position: relative;
+      font-size: 16px;
+    }
+
+    .notice-badge span {
+      position: absolute;
+      top: -5px;
+      right: -8px;
+      background: #e53935;
+      color: #fff;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 8px;
+    }
+
+    .marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+      color: #e0e0e0;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 14s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .search-btn {
+      background: linear-gradient(135deg, #ff8f00, #ff5722);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Banner Principal */
+    .hero-banner {
+      margin: 10px 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top right, #ff3d00, #8e0000 75%);
+      border: 2px solid #ffb300;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.25);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffe082;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+      margin: 2px 0;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffd54f;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      margin-top: 8px;
+      background: linear-gradient(180deg, #fff176, #ffb300);
+      color: #4a1400;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    /* Grade de 4 Banners */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 12px;
+    }
+
+    .promo-card {
+      border-radius: 10px;
+      padding: 10px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .promo-card:active {
+      transform: scale(0.97);
+    }
+
+    .promo-blue { background: linear-gradient(135deg, #0277bd, #01579b); }
+    .promo-red { background: linear-gradient(135deg, #c62828, #7f0000); }
+    .promo-purple { background: linear-gradient(135deg, #6a1b9a, #38006b); }
+    .promo-green { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+
+    .promo-card small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e0f7fa;
+      text-transform: uppercase;
+    }
+
+    .promo-card strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffd54f;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      margin: 2px 0;
+    }
+
+    .promo-card span {
+      display: inline-block;
+      background: rgba(0,0,0,0.35);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Filtros de Provedores */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 12px 6px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      flex: 0 0 auto;
+      background: #242424;
+      border: 1px solid #333;
+      color: #ccc;
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(180deg, #3a2e1f, #261e14);
+      border-color: #ff9800;
+      color: #fff;
+    }
+
+    /* Cabeçalho da Seção */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 8px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-all {
+      background: #262626;
+      color: #ccc;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Grade de Jogos */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 12px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2c2c2c;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .game-card:active {
+      transform: scale(0.96);
+    }
+
+    .game-thumb {
+      height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      position: relative;
+      font-weight: 900;
+      font-size: 14px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    .game-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(0,0,0,0.65);
+      color: #ffd54f;
+      font-size: 9px;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .game-footer {
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #181818;
+    }
+
+    .game-provider {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e0e0e0;
+    }
+
+    .game-count {
+      font-size: 9px;
+      background: #4e260e;
+      color: #ff9800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* Widget Flutuante de Recompensa */
+    .floating-reward {
+      position: fixed;
+      right: 12px;
+      bottom: 82px;
+      background: linear-gradient(135deg, #ff6f00, #d84315);
+      border: 2px solid #ffd54f;
+      border-radius: 12px;
+      padding: 6px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      z-index: 90;
+      cursor: pointer;
+    }
+
+    .floating-reward strong {
+      display: block;
+      font-size: 12px;
+      color: #fff;
+    }
+
+    .floating-reward span {
+      font-size: 10px;
+      background: #000;
+      color: #ffd54f;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Barra de Navegação Inferior */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #1a1a1a;
+      border-top: 1px solid #2e2e2e;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 0 10px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 11px;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-item.active {
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .nav-item .icon {
+      font-size: 20px;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 0;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      background: #e53935;
+      border-radius: 50%;
+    }
+
+    .nav-center {
+      margin-top: -24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffd54f, #ff6f00);
+      border: 3px solid #262626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 12px rgba(255, 152, 0, 0.5);
+      cursor: pointer;
+    }
+
+    /* Modal de Ação / Redirecionamento */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #222;
+      border: 1px solid #ff9800;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      color: #ffd54f;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: #ccc;
+      margin-bottom: 16px;
+    }
+
+    .modal-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff8f00, #ff5722);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <button class="menu-btn" onclick="abrirModal('Menu Lateral', 'Configure aqui os links de suporte, telegram e regras.')">☰</button>
+    <div class="logo">25Y<span>.fun</span></div>
+    <div class="wallet-box" onclick="abrirModal('Carteira / Depósito', 'Redirecione o usuário para seu link de depósito ou cadastro.')">
+      <span id="saldo">R$ 0,29</span>
+      <div class="wallet-icon">+</div>
+    </div>
+  </header>
+
+  <!-- Barra de Avisos -->
+  <div class="notice-bar">
+    <div class="notice-badge">📢<span>91</span></div>
+    <div class="marquee-wrap">
+      <div class="marquee-text">❤️ Site oficial permanente • Bônus diário liberado para novos cadastros • Saque rápido via PIX!</div>
+    </div>
+    <button class="search-btn" onclick="abrirModal('Buscar Jogo', 'Digite o nome do slot desejado.')">🔍</button>
+  </div>
+
+  <!-- Banner Principal -->
+  <div class="hero-banner" onclick="abrirModal('Bônus Misterioso 2X', 'Insira seu link de afiliado no botão abaixo.')">
+    <div class="hero-tag">Mais apostas, mais bônus</div>
+    <div class="hero-title">BÔNUS 2X + PRÊMIO</div>
+    <div class="hero-sub">ACUMULE E DESBLOQUEIE AGORA</div>
+    <a href="javascript:void(0)" class="hero-cta">» APOSTE AGORA «</a>
+  </div>
+
+  <!-- Grade de 4 Promoções -->
+  <div class="promo-grid">
+    <div class="promo-card promo-blue" onclick="abrirModal('Chamou Ganhou', 'Compartilhe seu link e ganhe R$ 50 por amigo.')">
+      <small>Chamou Ganhou</small>
+      <strong>R$ 50</strong>
+      <span>POR CADA AMIGO</span>
+    </div>
+    <div class="promo-card promo-red" onclick="abrirModal('1 Recarga 3 Vantagens', 'Bônus progressivo todos os dias.')">
+      <small>1 Recarga • 3 Vantagens</small>
+      <strong>ATÉ R$ 7.999</strong>
+      <span>TODO DIA</span>
+    </div>
+    <div class="promo-card promo-purple" onclick="abrirModal('Bônus 1º Depósito', 'Receba +5% extras no primeiro depósito.')">
+      <small>+5% Bônus 1º Depósito</small>
+      <strong>ATÉ R$ 2.555</strong>
+      <span>DIÁRIO</span>
+    </div>
+    <div class="promo-card promo-green" onclick="abrirModal('5 Bônus por Dia', 'Resgate recompensas diárias na plataforma.')">
+      <small>Recompensa Ativa</small>
+      <strong>5 BÔNUS</strong>
+      <span>POR DIA</span>
+    </div>
+  </div>
+
+  <!-- Abas de Provedores -->
+  <div class="tabs-scroll" id="tabs">
+    <button class="tab-pill active" onclick="filtrar('todos', this)">🔥 Popular</button>
+    <button class="tab-pill" onclick="filtrar('PG', this)">🎰 PG Soft</button>
+    <button class="tab-pill" onclick="filtrar('PP', this)">⚡ Pragmatic</button>
+    <button class="tab-pill" onclick="filtrar('Tada', this)">🐯 Tada Gaming</button>
+  </div>
+
+  <!-- Título da Seção -->
+  <div class="section-header">
+    <div class="section-title">🔥 Popular</div>
+    <a href="javascript:void(0)" class="section-all" onclick="filtrar('todos', document.querySelector('.tab-pill'))">Todos 100 &gt;</a>
+  </div>
+
+  <!-- Grade de Jogos -->
+  <div class="games-grid" id="games-container"></div>
+
+  <!-- Widget Flutuante -->
+  <div class="floating-reward" onclick="abrirModal('Bônus por Sessão', 'Prêmio acumulado de até R$ 7.777.')">
+    <strong>R$ 7777</strong>
+    <span id="timer">00:38:03</span>
+  </div>
+
+  <!-- Barra Inferior Fixa -->
+  <nav class="bottom-nav">
+    <a class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      <span class="icon">🏛️</span>
+      <span>Início</span>
+    </a>
+    <a class="nav-item" onclick="abrirModal('Promoções', 'Veja todas as campanhas ativas.')">
+      <span class="nav-dot"></span>
+      <span class="icon">🎁</span>
+      <span>Promoção</span>
+    </a>
+    <div class="nav-center" onclick="girarRoleta()">🎡</div>
+    <a class="nav-item" onclick="abrirModal('Depósito', 'Deposite agora e ative seu bônus.')">
+      <span class="icon">💳</span>
+      <span>Depósito</span>
+    </a>
+    <a class="nav-item" onclick="abrirModal('Perfil do Jogador', 'Acesse sua conta ou cadastre-se.')">
+      <span class="nav-dot"></span>
+      <span class="icon">👤</span>
+      <span>Perfil</span>
+    </a>
+  </nav>
+
+  <!-- Modal de Redirecionamento -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Título</h3>
+      <p id="modal-desc">Descrição da ação.</p>
+      <!-- TROQUE O LINK ABAIXO PELO SEU LINK DE AFILIADO -->
+      <a href="https://seu-link-de-afiliado-aqui.com" target="_blank" class="modal-btn">ACESSAR AGORA</a>
+      <button class="modal-close" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Lista de Jogos (Edite nomes, provedores ou cores aqui)
+    const jogos = [
+      { nome: "Fortune Rabbit", provedor: "PG", qtd: "169+", cor: "linear-gradient(135deg, #6a1b9a, #ad1457)" },
+      { nome: "Gates of Olympus", provedor: "PP", qtd: "504+", cor: "linear-gradient(135deg, #1565c0, #00838f)" },
+      { nome: "Fortune Tiger", provedor: "Tada", qtd: "120+", cor: "linear-gradient(135deg, #e65100, #f9a825)" },
+      { nome: "Fortune Ox", provedor: "PG", qtd: "169+", cor: "linear-gradient(135deg, #b71c1c, #ff8f00)" },
+      { nome: "Sweet Bonanza", provedor: "PP", qtd: "504+", cor: "linear-gradient(135deg, #ad1457, #f06292)" },
+      { nome: "Fortune Mouse", provedor: "PG", qtd: "169+", cor: "linear-gradient(135deg, #c62828, #fbc02d)" }
+    ];
+
+    function renderizarJogos(filtro) {
+      const container = document.getElementById("games-container");
+      container.innerHTML = "";
+      const lista = filtro === "todos" ? jogos : jogos.filter(j => j.provedor === filtro);
+
+      lista.forEach(jogo => {
+        const card = document.createElement("div");
+        card.className = "game-card";
+        card.onclick = () => abrirModal(jogo.nome, `Abrir ${jogo.nome} (${jogo.provedor} Games) na plataforma oficial.`);
+        card.innerHTML = `
+          <div class="game-thumb" style="background: ${jogo.cor}">
+            <span class="game-badge">${jogo.provedor}</span>
+            <span>${jogo.nome}</span>
+          </div>
+          <div class="game-footer">
+            <span class="game-provider">${jogo.provedor} Games</span>
+            <span class="game-count">${jogo.qtd}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrar(categoria, btn) {
+      document.querySelectorAll(".tab-pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarJogos(categoria);
+    }
+
+    function abrirModal(titulo, desc) {
+      document.getElementById("modal-title").innerText = titulo;
+      document.getElementById("modal-desc").innerText = desc;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    function girarRoleta() {
+      abrirModal("Roleta Diária", "Você ganhou um bônus de boas-vindas! Clique abaixo para resgatar.");
+    }
+
+    // Contador regressivo do widget flutuante
+    let segundos = 2283;
+    setInterval(() => {
+      if (segundos > 0) segundos--;
+      const h = String(Math.floor(segundos / 3600)).padStart(2, "0");
+      const m = String(Math.floor((segundos % 3600) / 60)).padStart(2, "0");
+      const s = String(segundos % 60).padStart(2, "0");
+      document.getElementById("timer").innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Inicializa
+    renderizarJogos("todos");
+  </script>
+</body>
+</html>
